@@ -1,70 +1,191 @@
-# Getting Started with Create React App
+# URL Shortener Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based URL shortener web application built for Affordmed Technologies campus hiring evaluation. This application provides URL shortening functionality with comprehensive analytics and logging capabilities.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+### Core Functionality
+- **URL Shortening**: Convert long URLs into short, manageable links
+- **Custom Short Codes**: Option to provide custom short codes
+- **Validity Management**: Set expiry time for shortened URLs (1-43,200 minutes)
+- **Concurrent Limit**: Support up to 5 URLs at once
+- **Click Tracking**: Track clicks with detailed analytics
+- **Automatic Expiry**: URLs automatically expire based on validity period
 
-### `npm start`
+### Analytics & Statistics
+- **Comprehensive Dashboard**: View all shortened URLs and their statistics
+- **Click Analytics**: Detailed click information including:
+  - Timestamp of each click
+  - Source of the click
+  - Geographical location (simulated)
+  - User agent information
+- **URL Status**: Active vs. Expired URL tracking
+- **Summary Statistics**: Total URLs, clicks, active/expired counts
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Logging System
+- **Mandatory Logging Integration**: Custom logging middleware as required
+- **Real-time Logs**: Live logging of all application activities
+- **Multiple Log Levels**: Info, Warning, Error categorization
+- **Detailed Tracking**: User actions, validations, API calls, and system events
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Technology Stack
 
-### `npm test`
+- **Frontend Framework**: React 18.2.0
+- **UI Library**: Material-UI (MUI) 5.14.19
+- **Styling**: CSS3 + Material-UI components
+- **State Management**: React Hooks (useState, useEffect)
+- **Validation**: Custom client-side validation utilities
+- **Logging**: Custom logging middleware system
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📋 Requirements Compliance
 
-### `npm run build`
+This application meets all specified requirements:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+✅ **React Application**: Built exclusively with React
+✅ **Material UI**: Uses only Material-UI components (no ShadCN or other CSS libraries)
+✅ **Localhost:3000**: Configured to run on http://localhost:3000
+✅ **Client-side Application**: All functionality managed client-side
+✅ **Mandatory Logging**: Extensive logging middleware integration
+✅ **5 URL Limit**: Enforces maximum of 5 concurrent shortened URLs
+✅ **URL Validation**: Client-side validation for all inputs
+✅ **Expiry Management**: 30-minute default, custom validity periods
+✅ **Unique Short Codes**: Automatic uniqueness validation
+✅ **Statistics Page**: Comprehensive analytics dashboard
+✅ **Error Handling**: User-friendly error messages
+✅ **No Authentication**: Direct access without login/registration
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🚦 Getting Started
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Prerequisites
+- Node.js (version 14 or higher)
+- npm or yarn package manager
 
-### `npm run eject`
+### Installation Steps
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Clone or Create the Project**
+   ```bash
+   npx create-react-app url-shortener-app
+   cd url-shortener-app
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Install Dependencies**
+   ```bash
+   npm install @mui/material @emotion/react @emotion/styled @mui/icons-material
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. **Replace Default Files**
+   - Replace the contents of `src/App.js`, `src/App.css`
+   - Create the folder structure and add all component files
+   - Add utility files for validation and logging
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. **Start Development Server**
+   ```bash
+   npm start
+   ```
 
-## Learn More
+5. **Open Application**
+   - Navigate to http://localhost:3000
+   - The application will automatically open in your browser
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 📁 Project Structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+src/
+├── components/
+│   ├── URLShortener.js      # Main URL shortening interface
+│   ├── URLStatistics.js     # Analytics and statistics display
+│   └── Logger.js            # Logging interface component
+├── utils/
+│   ├── logger.js           # Logging middleware utility
+│   └── validation.js       # Client-side validation functions
+├── App.js                  # Main application component
+├── App.css                 # Application styles
+└── index.js               # Application entry point
+```
 
-### Code Splitting
+## 🔧 Component Details
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### URLShortener Component
+- **Form Interface**: URL input, custom short code, validity period
+- **Validation**: Client-side input validation
+- **Display Results**: Shows all shortened URLs with expiry status
+- **Click Handling**: Manages URL redirection and click tracking
 
-### Analyzing the Bundle Size
+### URLStatistics Component
+- **Summary Cards**: Total URLs, clicks, active/expired counts
+- **Detailed Analytics**: Individual URL statistics
+- **Click History**: Timestamp, source, location, user agent data
+- **Expiry Status**: Visual indicators for expired URLs
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Logger Component
+- **Floating Interface**: Bottom-right logger toggle
+- **Real-time Logs**: Live display of application events
+- **Log Filtering**: Categorized by level (Info, Warning, Error)
+- **Expandable Details**: Detailed log information on demand
 
-### Making a Progressive Web App
+## ⚙️ Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Default Settings
+- **Default Validity**: 30 minutes
+- **Maximum URLs**: 5 concurrent URLs
+- **Short Code Length**: 6 characters (auto-generated)
+- **Maximum Custom Code**: 20 characters
+- **Application Port**: 3000
 
-### Advanced Configuration
+### Validation Rules
+- **URLs**: Must include http:// or https://
+- **Validity Period**: 1 to 43,200 minutes (30 days)
+- **Short Codes**: Alphanumeric only, 1-20 characters
+- **Uniqueness**: All short codes must be unique
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🎯 Usage Instructions
 
-### Deployment
+### Creating Shortened URLs
+1. Enter a valid URL (including http:// or https://)
+2. Optionally provide a custom short code
+3. Set validity period (default: 30 minutes)
+4. Click "Shorten URL"
+5. Copy the generated short URL
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Viewing Statistics
+1. Click the "Statistics" tab
+2. View summary dashboard
+3. Examine individual URL analytics
+4. Review click history details
 
-### `npm run build` fails to minify
+### Monitoring Logs
+1. Click the logger icon (bottom-right)
+2. View real-time application logs
+3. Expand log entries for detailed information
+4. Filter by log level if needed
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🔍 Features in Detail
+
+### URL Shortening Process
+1. **Input Validation**: Client-side validation of URL format
+2. **Uniqueness Check**: Ensures short code uniqueness
+3. **Expiry Calculation**: Sets expiry based on validity period
+4. **Storage**: Stores URL data in React state
+5. **Display**: Shows shortened URL with copy functionality
+
+### Click Tracking
+1. **Click Detection**: Captures click events on short URLs
+2. **Data Collection**: Records timestamp, source, user agent
+3. **Statistics Update**: Updates click count and detailed data
+4. **Expiry Check**: Prevents clicks on expired URLs
+
+### Logging System
+1. **Event Capture**: Logs all user actions and system events
+2. **Categorization**: Organizes logs by level and type
+3. **Real-time Display**: Shows logs as they occur
+4. **Detailed Information**: Provides context and metadata
+
+## 🚨 Error Handling
+
+The application includes comprehensive error handling:
+
+- **Invalid URL Format**: Clear error messages for malformed URLs
+- **Expired URLs**: Prevents access to expired short URLs
+- **Duplicate Codes**: Validates uniqueness of custom short codes
+- **Validation Errors**: Client-side validation with user feedback
+- **System Errors**: Graceful handling of unexpected errors
